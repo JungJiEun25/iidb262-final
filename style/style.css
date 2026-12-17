@@ -1,18 +1,22 @@
-/* ========================================
-   1. 기본 설정
-======================================== */
+/*01. 기본 설정 및 CSS 변수*/
 
 :root {
+  /* 색상 */
   --red: #c43648;
   --black: #1e1e1e;
   --background: #fafafa;
 
+  /* 유동적인 여백 */
   --gap: clamp(12px, 1.8vw, 32px);
 
-  /* 유동적인 타이포그래피 크기 */
+  /* 유동적인 글자 크기 */
   --title-size: clamp(2.8rem, 0.4rem + 5vw, 5.5rem);
   --heading-size: clamp(2.8rem, 0.4rem + 4.8vw, 5.5rem);
   --body-size: clamp(0.8rem, 0.2rem + 0.95vw, 1.2rem);
+
+  /* 애니메이션 시간 배율 및 Easing */
+  --animation-speed: 1.5;
+  --animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -33,26 +37,23 @@ p {
 }
 
 /* ========================================
-   2. 포스터 전체 Grid
+   02. 포스터 전체 Grid
 ======================================== */
 
 .poster {
   width: 100%;
   max-width: 1800px;
   margin-inline: auto;
-
   padding: 4.2% 4% 3.5%;
 
+  /* Grid를 활용한 12열 레이아웃 */
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto auto auto auto;
+  gap: var(--gap);
 
-  column-gap: var(--gap);
-  row-gap: var(--gap);
-
+  /* 포스터 너비에 비례하는 정사각형 크기 */
   container-type: inline-size;
-
-  /* 동일한 정사각형 크기 */
   --square-size: calc((100cqw - 2 * var(--gap)) / 3.5);
 
   position: relative;
@@ -60,109 +61,92 @@ p {
 }
 
 /* ========================================
-   3. 붉은 사각형
+   03. 붉은 사각형 및 이미지
 ======================================== */
 
-.red-box {
-  background-color: var(--red);
+/* 사각형과 이미지의 크기 통일 */
+.red-box,
+.photo {
+  grid-column: 1 / -1;
 
   width: var(--square-size);
   aspect-ratio: 1 / 1;
 
   align-self: start;
+}
 
+/* 그래픽 요소: 가장 뒤쪽 레이어 */
+.red-box {
+  background-color: var(--red);
   z-index: 0;
 }
 
-/* 타이틀 뒤 사각형 */
-
-.red-box-1 {
-  grid-column: 1 / 6;
-  grid-row: 1;
-
-  justify-self: end;
-}
-
-/* 날짜 뒤 사각형 */
-
-.red-box-2 {
-  grid-column: 9 / 13;
-  grid-row: 1;
-
-  justify-self: end;
-}
-
-/* 장소 뒤 사각형 */
-
-.red-box-3 {
-  grid-column: 6 / 10;
-  grid-row: 2;
-
-  justify-self: start;
-}
-
-/* ========================================
-   4. 이미지
-======================================== */
-
+/* 이미지: 중간 레이어 */
 .photo {
   display: block;
-
-  width: var(--square-size);
   height: auto;
-  aspect-ratio: 1 / 1;
-
   object-fit: cover;
-  align-self: start;
-
   z-index: 1;
 }
 
-/* 인물 사진 */
+/* 첫 번째 행: 붉은 사각형 / 인물 / 붉은 사각형 */
+
+.red-box-1 {
+  grid-row: 1;
+  justify-self: start;
+  margin-left: calc(var(--square-size) * 0.5);
+}
 
 .face {
-  grid-column: 6 / 10;
   grid-row: 1;
-
+  justify-self: end;
+  margin-right: calc(var(--square-size) + var(--gap));
   object-position: left center;
 }
 
-/* 새 사진 */
-
-.bird {
-  grid-column: 1 / 5;
-  grid-row: 2;
+.red-box-2 {
+  grid-row: 1;
+  justify-self: end;
 }
 
-/* 손 사진 */
+/* 두 번째 행: 앵무새 / 붉은 사각형 / 손 */
+
+.bird {
+  grid-row: 2;
+  justify-self: start;
+}
+
+.red-box-3 {
+  grid-row: 2;
+  justify-self: end;
+  margin-right: calc(var(--square-size) + var(--gap));
+}
 
 .hand {
-  grid-column: 9 / 13;
   grid-row: 2;
-
   justify-self: end;
 }
 
 /* ========================================
-   5. 메인 타이틀
+   04. 주요 타이포그래피
 ======================================== */
 
+/* 메인 헤드라인 */
 .main-title {
   grid-column: 1 / 6;
   grid-row: 1;
-
-  font-family: "Arbutus", serif;
-  font-size: var(--title-size);
-  font-weight: 400;
-
-  line-height: 1.07766;
-  letter-spacing: -0.05em;
 
   width: 100%;
   min-width: 0;
 
   padding-top: clamp(0.3rem, 0.7vw, 0.8rem);
   padding-right: clamp(0.5rem, 1.2vw, 1.5rem);
+
+  font-family: "Arbutus", serif;
+  font-size: var(--title-size);
+  font-weight: 400;
+  line-height: 1.07766;
+  letter-spacing: -0.05em;
 
   white-space: normal;
   text-wrap: wrap;
@@ -171,59 +155,54 @@ p {
 
   align-self: start;
 
+  /* Pile: 사각형 위에 텍스트 배치 */
   position: relative;
   z-index: 2;
 }
 
-/* ========================================
-   6. 강연자 이름
-======================================== */
+/* 데스크톱 및 패드 헤드라인 줄바꿈 */
+.desktop-break {
+  display: inline;
+}
 
+/* 강연자 이름 */
 .speaker {
   grid-column: 8 / 11;
   grid-row: 1;
 
+  width: 75%;
+  min-width: 0;
+  padding-top: clamp(0.3rem, 0.7vw, 0.8rem);
+
   font-size: var(--heading-size);
   font-weight: 700;
-
   line-height: 1.07766;
   letter-spacing: -0.05em;
 
-  width: 75%;
-  min-width: 0;
-
-  padding-top: clamp(0.3rem, 0.7vw, 0.8rem);
-
-  left: 1.4vw;
-
   text-wrap: wrap;
-
   align-self: start;
 
   position: relative;
+  left: 1.4vw;
   z-index: 2;
 }
 
-/* ========================================
-   7. 강연 날짜
-======================================== */
-
+/* 강연 날짜 */
 .date {
   grid-column: 8 / 13;
   grid-row: 1;
 
+  /* Flexbox를 활용한 세로 정렬 */
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
   margin-top: calc(var(--heading-size) * 2.3);
-
   padding-right: clamp(0.8rem, 1.4vw, 1.6rem);
   padding-bottom: clamp(0.3rem, 0.6vw, 0.7rem);
 
   font-size: var(--heading-size);
   font-weight: 700;
-
   line-height: 1.07766;
   letter-spacing: -0.05em;
 
@@ -241,9 +220,10 @@ p {
 }
 
 /* ========================================
-   8. 강연 장소 및 상세 정보 그룹
+   05. 강연 장소 및 세부 정보
 ======================================== */
 
+/* 장소와 세부 정보를 하나의 그룹으로 구성 */
 .venue-info {
   grid-column: 1 / -1;
   grid-row: 2;
@@ -266,8 +246,8 @@ p {
   position: relative;
   z-index: 2;
 }
-/* 강연 장소 */
 
+/* 강연 장소 */
 .venue {
   display: flex;
   flex-direction: column;
@@ -277,7 +257,6 @@ p {
 
   font-size: var(--heading-size);
   font-weight: 700;
-
   line-height: 1.07766;
   letter-spacing: -0.05em;
 }
@@ -292,10 +271,7 @@ p {
   max-width: 100%;
 }
 
-/* ========================================
-   9. 강연 소개 및 상세 정보
-======================================== */
-
+/* 강연 소개 및 주소 */
 .details {
   display: flex;
   flex-direction: column;
@@ -312,6 +288,7 @@ p {
   letter-spacing: -0.025em;
 }
 
+/* 본문의 자연스러운 줄바꿈 */
 .description,
 .address {
   width: 100%;
@@ -328,9 +305,34 @@ p {
 }
 
 /* ========================================
-   10. 하단 후원사
+   06. 추가 강연 소개 및 후원사
 ======================================== */
 
+/* 추가 강연 소개 */
+.extra-description {
+  grid-column: 1 / 10;
+  grid-row: 3;
+
+  width: calc(100% - (100% - var(--gap) * 2) / 3 * 0.15);
+  min-width: 0;
+
+  /* 사진과 본문 사이의 간격 조정 */
+  margin-top: calc(var(--gap) * -0.75);
+
+  font-size: clamp(0.75rem, 0.65rem + 0.2vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+
+  white-space: normal;
+  text-wrap: wrap;
+  overflow-wrap: break-word;
+
+  align-self: start;
+  justify-self: start;
+}
+
+/* 후원사: Flexbox를 활용한 가로 정렬 */
 .sponsors {
   grid-column: 1 / -1;
   grid-row: 3;
@@ -352,6 +354,7 @@ p {
 .finsbury {
   font-size: clamp(1.2rem, 0.7rem + 1.4vw, 2.5rem);
 
+  /* 후원사 이름의 줄바꿈 방지 */
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -359,105 +362,44 @@ p {
 .agda {
   font-size: clamp(2.3rem, 1rem + 3vw, 4.5rem);
 }
-/* 사각형 및 이미지 간격 통일 */
 
-.red-box,
-.photo {
-  width: var(--square-size);
-  aspect-ratio: 1 / 1;
-}
-
-/* 첫 번째 행 */
-
-.red-box-1 {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  justify-self: start;
-  margin-left: calc(var(--square-size) * 0.5);
-}
-
-.face {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  justify-self: end;
-  margin-right: calc(var(--square-size) + var(--gap));
-}
-
-.red-box-2 {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  justify-self: end;
-}
-
-/* 두 번째 행 */
-
-.bird {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  justify-self: start;
-}
-
-.red-box-3 {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  justify-self: end;
-  margin-right: calc(var(--square-size) + var(--gap));
-}
-
-.hand {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  justify-self: end;
-}
-/* 추가 강연 소개 */
-
-.extra-description {
-  grid-column: 1 / 10;
-  grid-row: 3;
-
-  /* 중앙 빨간 상자의 오른쪽 끝에 맞춤 */
-  width: calc(100% - (100% - var(--gap) * 2) / 3 * 0.15);
-  min-width: 0;
-
-  /* 사진과 본문 사이의 간격 축소 */
-  margin-top: calc(var(--gap) * -0.75);
-
-  font-size: clamp(0.75rem, 0.65rem + 0.2vw, 0.95rem);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.025em;
-
-  white-space: normal;
-  text-wrap: wrap;
-  overflow-wrap: break-word;
-
-  align-self: start;
-  justify-self: start;
-}
 /* ========================================
-   11. 패드 반응형 레이아웃
+   07. 데스크톱 전용 설정
+   1025px 이상
+======================================== */
+
+@media (min-width: 1025px) {
+  /* 세부 정보를 붉은 사각형 하단에 정렬 */
+  .venue-info {
+    height: var(--square-size);
+    justify-content: space-between;
+    padding-bottom: clamp(0.5rem, 0.8vw, 1rem);
+  }
+
+  .details {
+    margin-top: auto;
+  }
+}
+
+/* ========================================
+   08. 패드 반응형 레이아웃
    601px ~ 1024px
 ======================================== */
 
 @media (min-width: 601px) and (max-width: 1024px) {
+  /* 패드 전용 크기 및 타이포그래피 */
   :root {
     --gap: clamp(12px, 2vw, 20px);
 
-    /* 모든 사진과 빨간 사각형의 크기 */
     --square: 34vw;
-
-    /* 세 번째 빨간 상자의 위치 차이 */
     --offset: 7.2vw;
 
-    /* 타이포그래피 */
-    --title-size: clamp(2.2rem, 6.7vw, 4.8rem);
-    --heading-size: clamp(2.2rem, 7vw, 4.8rem);
-    --body-size: clamp(0.85rem, 2.5vw, 1.6rem);
+    --title-size: calc(var(--square) * 0.225);
+    --heading-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+    --body-size: clamp(1rem, 0.65rem + 1.1vw, 1.5rem);
   }
 
-  /* ========================================
-     1. 전체 레이아웃
-  ======================================== */
+  /* 8-1. 전체 Grid 재구성 */
 
   body {
     display: block;
@@ -465,14 +407,10 @@ p {
   }
 
   .poster {
-    width: 100%;
     max-width: none;
     height: auto;
-
     margin: 0;
     padding: 6.8vw 5.7vw 4vw;
-
-    display: grid;
 
     grid-template-columns: repeat(12, minmax(0, 1fr));
 
@@ -484,14 +422,9 @@ p {
 
     column-gap: 0;
     row-gap: var(--gap);
-
-    position: relative;
-    isolation: isolate;
   }
 
-  /* ========================================
-     2. 기존 데스크톱 위치 초기화
-  ======================================== */
+  /* 8-2. 기존 데스크톱 위치 초기화 */
 
   .red-box,
   .photo,
@@ -513,216 +446,124 @@ p {
     min-height: 0;
   }
 
-  /* ========================================
-     3. 붉은 사각형 공통 설정
-  ======================================== */
+  /* 8-3. 사각형과 이미지 재배치 */
 
-  .red-box {
+  .red-box,
+  .photo {
     width: var(--square);
     height: var(--square);
-
-    aspect-ratio: 1 / 1;
-
-    background-color: var(--red);
-
-    align-self: start;
-    z-index: 0;
   }
 
-  /* 첫 번째 빨간 상자 */
+  /* 첫 번째 행 */
 
   .red-box-1 {
-    grid-column: 1 / 13;
     grid-row: 1;
-
     justify-self: start;
-
     margin-left: calc(100% - var(--square) * 2 - var(--gap));
   }
 
-  /* 두 번째 빨간 상자 */
-
-  .red-box-2 {
-    grid-column: 1 / 13;
-    grid-row: 2;
-
+  .face {
+    grid-row: 1;
     justify-self: end;
   }
 
-  /* 세 번째 빨간 상자 */
+  /* 두 번째 행 */
+
+  .bird {
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .red-box-2 {
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  /* 세 번째 행 */
 
   .red-box-3 {
-    grid-column: 1 / 13;
     grid-row: 3;
-
     justify-self: start;
 
     margin-left: calc(100% - var(--square) * 2 - var(--gap));
-
     margin-top: var(--offset);
   }
 
-  /* ========================================
-     4. 이미지 공통 설정
-  ======================================== */
-
-  .photo {
-    display: block;
-
-    width: var(--square);
-    height: var(--square);
-
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-
-    align-self: start;
-    z-index: 1;
-  }
-
-  /* 인물 사진 */
-
-  .face {
-    grid-column: 1 / 13;
-    grid-row: 1;
-
-    justify-self: end;
-
-    object-position: left center;
-  }
-
-  /* 앵무새 사진 */
-
-  .bird {
-    grid-column: 1 / 13;
-    grid-row: 2;
-
-    justify-self: start;
-  }
-
-  /* 손 사진 */
-
   .hand {
-    grid-column: 1 / 13;
     grid-row: 3;
-
     justify-self: end;
   }
 
-  /* ========================================
-     5. 메인 타이틀
-  ======================================== */
+  /* 8-4. 메인 헤드라인 */
 
   .main-title {
-    grid-column: 1 / 13;
+    grid-column: 1 / -1;
     grid-row: 1;
 
     width: calc(100% - var(--square) - var(--gap));
 
-    font-family: "Arbutus", serif;
     font-size: var(--title-size);
-    font-weight: 400;
-
-    line-height: 1.08;
-    letter-spacing: -0.05em;
+    line-height: 1.05;
 
     padding-top: 0.8vw;
-    padding-right: 1vw;
-
-    white-space: normal;
-    text-wrap: wrap;
-    overflow-wrap: break-word;
-    word-break: normal;
+    padding-right: 0.5rem;
 
     justify-self: start;
     align-self: start;
-
-    z-index: 2;
   }
 
-  /* ========================================
-     6. 강연자 및 날짜 숨김
-  ======================================== */
+  /* 8-5. 화면에 따른 정보 선택 */
 
   .speaker,
   .date {
     display: none;
   }
 
-  /* ========================================
-     7. 장소 및 세부 정보 그룹 해제
-  ======================================== */
-
+  /* 장소와 상세 정보를 Grid에서 개별적으로 배치 */
   .venue-info {
     display: contents;
   }
 
-  /* ========================================
-     8. 강연 소개 및 주소
-  ======================================== */
+  /* 8-6. 강연 소개 및 주소 */
 
   .details {
-    grid-column: 1 / 13;
+    grid-column: 1 / -1;
     grid-row: 2;
 
     width: calc(100% - var(--square) - var(--gap));
-
     height: 100%;
 
-    display: flex;
-    flex-direction: column;
     justify-content: space-between;
-
     justify-self: end;
     align-self: stretch;
 
     padding-top: 0.5vw;
-    padding-right: 1.5vw;
+    padding-right: 0.8rem;
     padding-bottom: 1.5vw;
 
     font-size: var(--body-size);
-    font-weight: 600;
-
     line-height: 1.4;
-    letter-spacing: -0.025em;
 
-    gap: 1vw;
+    gap: clamp(0.4rem, 0.8vw, 0.8rem);
 
     z-index: 2;
   }
 
-  .description,
-  .address {
-    width: 100%;
-    max-width: none;
-
-    margin: 0;
-    padding: 0;
-
-    white-space: normal;
-    text-wrap: wrap;
-    overflow-wrap: break-word;
-  }
-
-  /* ========================================
-     9. 강연 장소
-  ======================================== */
+  /* 8-7. 강연 장소 */
 
   .venue {
-    grid-column: 1 / 13;
+    grid-column: 1 / -1;
     grid-row: 3;
 
     width: calc(100% - var(--square) - var(--gap));
 
-    display: flex;
-    flex-direction: column;
-
     font-size: var(--heading-size);
-    font-weight: 700;
-
     line-height: 1.05;
-    letter-spacing: -0.05em;
 
     padding-right: 1.5vw;
+
+    white-space: normal;
+    overflow-wrap: break-word;
 
     justify-self: start;
     align-self: start;
@@ -730,36 +571,20 @@ p {
     z-index: 2;
   }
 
-  .provincial {
-    align-self: flex-start;
-  }
-
-  .hotel {
-    align-self: flex-end;
-  }
-
-  /* ========================================
-     10. 추가 강연 소개
-  ======================================== */
+  /* 8-8. 추가 강연 소개 */
 
   .extra-description {
-    grid-column: 1 / 13;
+    grid-column: 1 / -1;
     grid-row: 3;
 
     width: calc(100% - var(--square) - var(--gap));
 
-    padding-right: 2vw;
-    padding-bottom: 3.5vw;
+    padding-right: 0.8rem;
+    padding-bottom: 2.5vw;
 
-    font-size: clamp(0.75rem, 1.9vw, 1.2rem);
-    font-weight: 500;
-
+    font-size: clamp(0.85rem, 0.65rem + 0.6vw, 1.2rem);
     line-height: 1.4;
-    letter-spacing: -0.025em;
-
-    white-space: normal;
-    text-wrap: wrap;
-    overflow-wrap: break-word;
+    word-break: normal;
 
     justify-self: start;
     align-self: end;
@@ -767,23 +592,12 @@ p {
     z-index: 2;
   }
 
-  /* ========================================
-     11. 하단 후원사
-  ======================================== */
+  /* 8-9. 후원사 */
 
   .sponsors {
-    grid-column: 1 / -1;
     grid-row: 4;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-
     margin: 0;
     padding: 0;
-
-    font-weight: 700;
-    letter-spacing: -0.04em;
   }
 
   .bjball {
@@ -798,104 +612,23 @@ p {
     font-size: 5.2vw;
   }
 }
+
 /* ========================================
-   12. 패드 화면의 유동적인 줄바꿈
-======================================== */
-
-@media (min-width: 601px) and (max-width: 1024px) {
-  :root {
-    /* 화면보다 완만하게 변화하는 글자 크기 */
-    --title-size: calc(var(--square) * 0.225);
-    --heading-size: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
-    --body-size: clamp(1rem, 0.65rem + 1.1vw, 1.5rem);
-  }
-
-  /* 메인 헤드라인 */
-
-  .main-title {
-    width: calc(100% - var(--square) - var(--gap));
-
-    font-size: var(--title-size);
-    line-height: 1.05;
-
-    padding-right: 0.5rem;
-
-    white-space: normal;
-    text-wrap: wrap;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
-
-  /* 강연 장소 */
-
-  .venue {
-    font-size: var(--heading-size);
-    line-height: 1.05;
-
-    min-width: 0;
-
-    white-space: normal;
-    overflow-wrap: break-word;
-  }
-
-  /* 강연 소개 및 주소 */
-
-  .details {
-    font-size: var(--body-size);
-    line-height: 1.4;
-
-    min-width: 0;
-
-    gap: clamp(0.4rem, 0.8vw, 0.8rem);
-
-    padding-right: 0.8rem;
-  }
-
-  .description,
-  .address {
-    width: 100%;
-    min-width: 0;
-
-    white-space: normal;
-    text-wrap: wrap;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
-
-  /* 하단 추가 강연 소개 */
-
-  .extra-description {
-    width: calc(100% - var(--square) - var(--gap));
-
-    font-size: clamp(0.85rem, 0.65rem + 0.6vw, 1.2rem);
-    line-height: 1.4;
-
-    padding-right: 0.8rem;
-    padding-bottom: 2.5vw;
-
-    white-space: normal;
-    text-wrap: wrap;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
-}
-/* ========================================
-   13. 모바일 반응형 레이아웃
+   09. 모바일 반응형 레이아웃
    600px 이하
 ======================================== */
 
 @media (max-width: 600px) {
+  /* 모바일 전용 여백 및 타이포그래피 */
+
   :root {
     --gap: clamp(6px, 2.4vw, 12px);
 
-    --title-size: clamp(1.8rem, 0.8rem + 6vw, 3.8rem);
     --heading-size: clamp(1.7rem, 0.8rem + 6vw, 3.8rem);
     --body-size: clamp(0.75rem, 0.55rem + 1vw, 1rem);
   }
 
-  /* ========================================
-     1. 포스터 전체 Grid
-  ======================================== */
+  /* 9-1. 전체 Grid 재구성 */
 
   body {
     display: block;
@@ -905,15 +638,13 @@ p {
   .poster {
     --square: calc((85vw - var(--gap)) / 2);
 
-    width: 100%;
     max-width: none;
     height: auto;
 
     margin: 0;
     padding: 6.5vw 7.5vw 5vw;
 
-    display: grid;
-
+    /* 12열에서 2열 구조로 변경 */
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     grid-template-rows:
@@ -925,14 +656,9 @@ p {
       auto;
 
     gap: var(--gap);
-
-    position: relative;
-    isolation: isolate;
   }
 
-  /* ========================================
-     2. 기존 스타일 초기화
-  ======================================== */
+  /* 9-2. 기존 레이아웃 위치 초기화 */
 
   .red-box,
   .photo,
@@ -957,19 +683,11 @@ p {
     max-width: none;
   }
 
-  /* ========================================
-     3. 붉은 사각형
-  ======================================== */
+  /* 9-3. 붉은 사각형 */
 
   .red-box {
     width: var(--square);
     height: var(--square);
-
-    aspect-ratio: 1 / 1;
-
-    align-self: start;
-
-    z-index: 0;
   }
 
   .red-box-1 {
@@ -977,7 +695,6 @@ p {
     grid-row: 1;
 
     justify-self: start;
-
     margin-left: 34%;
   }
 
@@ -988,37 +705,23 @@ p {
     justify-self: start;
   }
 
+  /* 세 번째 사각형은 모바일에서 숨김 */
   .red-box-3 {
     display: none;
-
-    justify-self: start;
-    align-self: end;
   }
 
-  /* ========================================
-     4. 이미지
-  ======================================== */
+  /* 9-4. 이미지 재배치 */
 
   .photo {
-    display: block;
-
     width: 100%;
     height: var(--square);
 
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-
-    align-self: start;
     justify-self: start;
-
-    z-index: 1;
   }
 
   .face {
     grid-column: 2 / 3;
     grid-row: 2;
-
-    object-position: left center;
   }
 
   .bird {
@@ -1031,9 +734,7 @@ p {
     grid-row: 4;
   }
 
-  /* ========================================
-     5. 메인 타이틀
-  ======================================== */
+  /* 9-5. 메인 헤드라인 */
 
   .main-title {
     grid-column: 1 / -1;
@@ -1041,12 +742,8 @@ p {
 
     width: calc(34% + var(--square));
 
-    font-family: "Arbutus", serif;
     font-size: calc(var(--square) * 0.245);
-    font-weight: 400;
-
     line-height: 1.15;
-    letter-spacing: -0.05em;
 
     padding-top: 2.5vw;
     padding-right: 0.3rem;
@@ -1055,15 +752,16 @@ p {
     word-break: normal;
     overflow-wrap: normal;
 
-    align-self: start;
     justify-self: start;
-
-    z-index: 2;
+    align-self: start;
   }
 
-  /* ========================================
-     6. 강연자 이름
-  ======================================== */
+  /* 모바일에서는 헤드라인을 3줄로 구성 */
+  .desktop-break {
+    display: none;
+  }
+
+  /* 9-6. 강연자 이름 */
 
   .speaker {
     display: block;
@@ -1074,10 +772,7 @@ p {
     width: 75%;
 
     font-size: var(--heading-size);
-    font-weight: 700;
-
     line-height: 1.08;
-    letter-spacing: -0.05em;
 
     padding-top: 1vw;
 
@@ -1085,21 +780,13 @@ p {
     text-wrap: wrap;
 
     align-self: start;
-
-    z-index: 2;
   }
 
-  /* ========================================
-     7. 강연 날짜
-  ======================================== */
+  /* 9-7. 강연 날짜 */
 
   .date {
     grid-column: 2 / 3;
     grid-row: 3;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
 
     width: 100%;
     height: var(--square);
@@ -1107,36 +794,21 @@ p {
     padding: 1vw;
 
     font-size: var(--heading-size);
-    font-weight: 700;
-
     line-height: 1;
-    letter-spacing: -0.05em;
 
     align-self: start;
-
-    z-index: 2;
   }
 
-  .day-month {
-    align-self: flex-start;
-    margin: 0;
-  }
-
+  .day-month,
   .year {
-    align-self: flex-end;
     margin: 0;
   }
 
-  /* ========================================
-     8. 강연 장소 및 상세 정보
-  ======================================== */
+  /* 9-8. 강연 장소 및 세부 정보 */
 
   .venue-info {
     grid-column: 1 / 2;
     grid-row: 4;
-
-    display: flex;
-    flex-direction: column;
 
     width: 100%;
 
@@ -1144,55 +816,30 @@ p {
 
     align-self: start;
     justify-content: flex-start;
-
-    z-index: 2;
   }
 
   .venue {
-    display: flex;
-    flex-direction: column;
-
     width: 100%;
 
     font-size: clamp(1.3rem, 0.5rem + 5vw, 3.2rem);
-    font-weight: 700;
-
     line-height: 1.05;
-    letter-spacing: -0.05em;
 
     white-space: normal;
     overflow-wrap: break-word;
   }
 
-  .provincial {
-    align-self: flex-start;
-  }
-
-  .hotel {
-    align-self: flex-end;
-  }
-
-  /* ========================================
-     9. 강연 소개
-  ======================================== */
-
   .details {
-    display: flex;
-    flex-direction: column;
-
     width: 100%;
-
     padding: 0.3rem 0.2rem;
 
     font-size: var(--body-size);
-    font-weight: 600;
-
     line-height: 1.5;
-    letter-spacing: -0.025em;
 
     position: relative;
     isolation: isolate;
   }
+
+  /* 가상 요소를 활용한 붉은 배경 */
 
   .details::before {
     content: "";
@@ -1209,24 +856,12 @@ p {
     z-index: -1;
   }
 
-  .description {
-    width: 100%;
-
-    margin: 0;
-
-    white-space: normal;
-    text-wrap: wrap;
-    word-break: normal;
-    overflow-wrap: break-word;
-  }
-
+  /* 작은 화면에서 주소 정보 생략 */
   .address {
     display: none;
   }
 
-  /* ========================================
-     10. 추가 강연 소개
-  ======================================== */
+  /* 9-9. 추가 강연 소개 */
 
   .extra-description {
     grid-column: 1 / -1;
@@ -1235,14 +870,10 @@ p {
     width: 100%;
 
     margin-top: calc(var(--gap) * -0.8);
-
     padding: 0.2rem 0.2rem 0.5rem;
 
     font-size: var(--body-size);
-    font-weight: 500;
-
     line-height: 1.5;
-    letter-spacing: -0.025em;
 
     white-space: normal;
     text-wrap: wrap;
@@ -1251,66 +882,12 @@ p {
 
     align-self: start;
 
+    position: relative;
+    isolation: isolate;
     z-index: 2;
   }
 
-  /* ========================================
-     11. 하단 후원사
-  ======================================== */
-
-  .sponsors {
-    grid-column: 1 / -1;
-    grid-row: 6;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-
-    margin-top: 2vw;
-    padding: 0;
-
-    font-weight: 700;
-    letter-spacing: -0.04em;
-  }
-
-  .bjball {
-    font-size: clamp(1rem, 4.4vw, 1.8rem);
-  }
-
-  .finsbury {
-    font-size: clamp(0.8rem, 3.5vw, 1.5rem);
-  }
-
-  .agda {
-    font-size: clamp(1.4rem, 6vw, 2.5rem);
-  }
-}
-/* ========================================
-   14. 화면별 헤드라인 줄바꿈
-======================================== */
-
-/* 데스크톱 및 패드: 4줄 구성 */
-
-.desktop-break {
-  display: inline;
-}
-
-/* 모바일: 3줄 구성 */
-
-@media (max-width: 600px) {
-  .desktop-break {
-    display: none;
-  }
-}
-/* ========================================
-   15. 모바일 하단 붉은 상자 유동적 확장
-======================================== */
-
-@media (max-width: 600px) {
-  .extra-description {
-    position: relative;
-    isolation: isolate;
-  }
+  /* 본문 높이에 따라 유동적으로 확장되는 붉은 배경 */
 
   .extra-description::before {
     content: "";
@@ -1326,20 +903,34 @@ p {
 
     z-index: -1;
   }
+
+  /* 9-10. 후원사 */
+
+  .sponsors {
+    grid-row: 6;
+
+    margin-top: 2vw;
+    padding: 0;
+  }
+
+  .bjball {
+    font-size: clamp(1rem, 4.4vw, 1.8rem);
+  }
+
+  .finsbury {
+    font-size: clamp(0.8rem, 3.5vw, 1.5rem);
+  }
+
+  .agda {
+    font-size: clamp(1.4rem, 6vw, 2.5rem);
+  }
 }
+
 /* ========================================
-   16. 애니메이션 효과
+   10. 애니메이션 효과 정의
 ======================================== */
 
-:root {
-  /* 전체 애니메이션 재생 시간 배율 */
-  --animation-speed: 1.5;
-
-  /* 애니메이션 Easing */
-  --animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* 붉은 사각형이 왼쪽에서 오른쪽으로 등장 */
+/* 붉은 사각형: 왼쪽에서 오른쪽으로 등장 */
 
 @keyframes reveal-red {
   from {
@@ -1353,7 +944,7 @@ p {
   }
 }
 
-/* 사진이 아래에서 위로 등장 */
+/* 이미지: 아래에서 위로 드러나는 효과 */
 
 @keyframes reveal-photo {
   from {
@@ -1367,7 +958,7 @@ p {
   }
 }
 
-/* 타이포그래피가 아래에서 위로 등장 */
+/* 타이포그래피: 아래에서 위로 이동하며 등장 */
 
 @keyframes text-up {
   from {
@@ -1381,7 +972,7 @@ p {
   }
 }
 
-/* 자연스럽게 나타나는 효과 */
+/* 본문: 투명도 변화로 자연스럽게 등장 */
 
 @keyframes fade-in {
   from {
@@ -1394,10 +985,10 @@ p {
 }
 
 /* ========================================
-   17. 요소별 애니메이션 적용
+   11. 요소별 애니메이션 적용
 ======================================== */
 
-/* 1. 붉은 사각형 */
+/* 11-1. 붉은 사각형 */
 
 .red-box {
   animation: reveal-red calc(0.7s * var(--animation-speed))
@@ -1416,7 +1007,7 @@ p {
   animation-delay: calc(0.24s * var(--animation-speed));
 }
 
-/* 2. 사진 */
+/* 11-2. 이미지 */
 
 .photo {
   animation: reveal-photo calc(0.8s * var(--animation-speed))
@@ -1435,7 +1026,7 @@ p {
   animation-delay: calc(0.55s * var(--animation-speed));
 }
 
-/* 3. 메인 헤드라인 */
+/* 11-3. 메인 헤드라인 */
 
 .main-title {
   animation: text-up calc(0.8s * var(--animation-speed)) var(--animation-easing)
@@ -1444,71 +1035,53 @@ p {
   animation-delay: calc(0.65s * var(--animation-speed));
 }
 
-/* 4. 강연자 이름 */
+/* 11-4. 주요 정보 및 후원사 */
 
-.speaker {
-  animation: text-up calc(0.7s * var(--animation-speed)) var(--animation-easing)
-    both;
-
-  animation-delay: calc(0.8s * var(--animation-speed));
-}
-
-/* 5. 강연 날짜 */
-
-.date {
-  animation: text-up calc(0.7s * var(--animation-speed)) var(--animation-easing)
-    both;
-
-  animation-delay: calc(0.9s * var(--animation-speed));
-}
-
-/* 6. 강연 장소 */
-
-.venue {
-  animation: text-up calc(0.7s * var(--animation-speed)) var(--animation-easing)
-    both;
-
-  animation-delay: calc(1s * var(--animation-speed));
-}
-
-/* 7. 강연 소개 및 상세 정보 */
-
-.description,
-.address {
-  animation: fade-in calc(0.7s * var(--animation-speed)) ease both;
-
-  animation-delay: calc(1.15s * var(--animation-speed));
-}
-
-/* 8. 추가 강연 소개 */
-
-.extra-description {
-  animation: fade-in calc(0.7s * var(--animation-speed)) ease both;
-
-  animation-delay: calc(1.3s * var(--animation-speed));
-}
-
-/* 9. 하단 후원사 */
-
+.speaker,
+.date,
+.venue,
 .sponsors {
   animation: text-up calc(0.7s * var(--animation-speed)) var(--animation-easing)
     both;
+}
 
+.speaker {
+  animation-delay: calc(0.8s * var(--animation-speed));
+}
+
+.date {
+  animation-delay: calc(0.9s * var(--animation-speed));
+}
+
+.venue {
+  animation-delay: calc(1s * var(--animation-speed));
+}
+
+.sponsors {
   animation-delay: calc(1.45s * var(--animation-speed));
 }
 
-/* ========================================
-   18. 모바일 전용 애니메이션
-======================================== */
+/* 11-5. 강연 소개 및 세부 정보 */
+
+.description,
+.address,
+.extra-description {
+  animation: fade-in calc(0.7s * var(--animation-speed)) ease both;
+}
+
+.description,
+.address {
+  animation-delay: calc(1.15s * var(--animation-speed));
+}
+
+.extra-description {
+  animation-delay: calc(1.3s * var(--animation-speed));
+}
+
+/* 11-6. 모바일 붉은 배경 애니메이션 */
 
 @media (max-width: 600px) {
-  .details::before {
-    animation: reveal-red calc(0.7s * var(--animation-speed))
-      var(--animation-easing) both;
-
-    animation-delay: calc(0.24s * var(--animation-speed));
-  }
-
+  .details::before,
   .extra-description::before {
     animation: reveal-red calc(0.7s * var(--animation-speed))
       var(--animation-easing) both;
@@ -1518,30 +1091,15 @@ p {
 }
 
 /* ========================================
-   19. 움직임 감소 접근성 설정
+   12. 접근성 설정
 ======================================== */
+
+/* 움직임 감소를 설정한 사용자의 애니메이션 비활성화 */
 
 @media (prefers-reduced-motion: reduce) {
   .poster *,
   .poster *::before,
   .poster *::after {
     animation: none !important;
-  }
-}
-/* ========================================
-   20. 데스크톱 세부 설명 하단 정렬
-======================================== */
-
-@media (min-width: 1025px) {
-  .venue-info {
-    height: var(--square-size);
-
-    justify-content: space-between;
-
-    padding-bottom: clamp(0.5rem, 0.8vw, 1rem);
-  }
-
-  .details {
-    margin-top: auto;
   }
 }
